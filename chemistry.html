@@ -1,0 +1,395 @@
+<!DOCTYPE html>  
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry Progress Tracker</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#ffffff;
+    padding:30px 20px;
+    color:#222;
+}
+
+/* ===== TOP NAVBAR ===== */
+.navbar{
+    width:100%;
+    max-width:1000px;
+    margin:0 auto 40px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.navbar img{
+    height:50px;
+}
+
+.navbar a{
+    color:#1877f2;
+    font-size:24px;
+    text-decoration:none;
+}
+
+.navbar a:hover{
+    color:#0f5bb5;
+}
+
+/* ===== TOP DASHBOARD OUTLINE DESIGN ===== */
+.top-hero{
+    max-width:1000px;
+    margin:0 auto 60px auto;
+    padding:35px 30px;
+    border:2px solid #eee;
+    border-radius:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:30px;
+    transition:0.3s ease;
+}
+
+.top-hero:hover{
+    border-color:#ff7a00;
+    box-shadow:0 12px 35px rgba(255, 122, 0,0.15);
+}
+
+.hero-left{
+    flex:1;
+    min-width:280px;
+}
+
+.hero-left h2{
+    font-size:30px;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.hero-left p{
+    color:#666;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.big-progress-bar{
+    width:100%;
+    height:10px;
+    background:#f9f9f9;
+    border-radius:30px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.big-progress{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff7a00,#ffb347);
+    transition:0.5s ease;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.stat{
+    flex:1;
+    min-width:100px;
+}
+
+.stat span{
+    font-size:12px;
+    color:#888;
+    display:block;
+}
+
+.stat h3{
+    margin-top:5px;
+    font-size:20px;
+    font-weight:600;
+}
+
+.hero-right{
+    min-width:150px;
+    text-align:center;
+}
+
+.big-percentage{
+    font-size:60px;
+    font-weight:700;
+    background:linear-gradient(90deg,#ff7a00,#ffb347);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+/* ===== CHAPTER SECTION ===== */
+.chapter{
+    max-width:750px;
+    margin:auto;
+    margin-bottom:60px;
+}
+
+.chapter-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.progress-container{
+    width:220px;
+}
+
+.progress-bar{
+    width:100%;
+    height:8px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff7a00,#ffb347);
+    transition:0.4s ease;
+}
+
+.progress-text{
+    font-size:13px;
+    text-align:right;
+    margin-top:4px;
+    color:#ff7a00;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    font-size:15px;
+}
+
+.dropdown{
+    cursor:pointer;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 0;
+}
+
+.fa-chevron-right{
+    transition:0.3s ease;
+}
+
+.sub-options{
+    margin-left:25px;
+    margin-top:5px;
+    display:none;
+    flex-direction:column;
+    gap:10px;
+    font-size:14px;
+}
+
+label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+}
+
+input[type="checkbox"]{
+    accent-color:#ff7a00;
+    width:16px;
+    height:16px;
+}
+
+hr{
+    margin:25px 0;
+    border:none;
+    height:1px;
+    background:#eee;
+}
+
+@media(max-width:768px){
+    .top-hero{
+        padding:25px;
+    }
+    .big-percentage{
+        font-size:45px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <img src="dot.png" alt="Logo">
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-square"></i></a>
+</div>
+
+<div class="top-hero">
+
+<div class="hero-left">
+    <h2>আপনার অগ্রগতি</h2>
+    <p id="dynamicMessage">সিলেবাসের ০% সম্পন্ন হয়েছে।</p>
+
+    <div class="big-progress-bar">
+        <div class="big-progress" id="mainBigProgress"></div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <span>মোট অধ্যায়</span>
+            <h3 id="totalChapters"></h3>
+        </div>
+
+        <div class="stat">
+            <span>সম্পন্ন</span>
+            <h3 id="completedCount" style="color:#ff7a00;"></h3>
+        </div>
+
+        <div class="stat">
+            <span>চলমান</span>
+            <h3 id="ongoingCount" style="color:#7ccf5f;"></h3>
+        </div>
+
+        <div class="stat">
+            <span>বাকি</span>
+            <h3 id="remainingCount"></h3>
+        </div>
+    </div>
+</div>
+
+<div class="hero-right">
+    <div class="big-percentage" id="mainPercent">০%</div>
+</div>
+
+</div>
+
+<div id="container"></div>
+<!-- ===== BACK TO HOME BUTTON ===== -->
+<div style="max-width:1000px; margin:40px auto; text-align:center;">
+    <a href="index.html" 
+       style="display:inline-block; padding:12px 25px; background:#ff7a00; color:#fff; border-radius:10px; text-decoration:none; font-weight:600; transition:0.3s;">
+       ⬅ Back to Home
+    </a>
+</div>
+
+<script>
+const chapters = [
+{title:"পদার্থের গঠন",icon:"fa-flask",boards:["Dhaka Board - 25","Dinajpur Board - 25","Rajshahi Board - 23","Barisal Board - 23","Comilla Board - 21","Jaypurhat Girls Cadet College"]},
+{title:"পর্যায় সারণী",icon:"fa-layer-group",boards:["Jessore Board - 25","Jessore Board - 22","Chittagong Board - 25","Barisal Board - 25","Mymensing Board - 25","Dhaka Board - 20","Jaypurhat Girls Cadet College","Viqarunnisa"]},
+{title:"রাসায়নিক বন্ধন",icon:"fa-layer-group",boards:["ক্লাসে দাগিয়ে দেওয়া ম্যাথ"]},
+{title:"মোলের ধারণা ও রাসায়নিক গণনা",icon:"fa-atom",boards:["Dhaka Board - 25","Rajshahi Board - 25","Jessore Board - 25","Comilla Board - 24","Comilla Board - 22","Chittagong Board - 23","Rajshahi Cadet College","Pabna Jilla"]},
+{title:"রাসায়নিক বিক্রিয়া",icon:"fa-vial",boards:["Rajshahi Board - 25","Comilla Board - 24","Comilla Board - 17","Mymensing Board - 25","Mymensing Board - 24","Mymensing Board - 22","Rajshahi Board - 17","Mirjapur Cadet","Faridpur Jilla"]},
+{title:"খনিজ সম্পদ - জীবাশ্ম",icon:"fa-gem",boards:["Dhaka Board - 25","Rajshahi Board - 25","Rajshahi Board - 24","Jessore Board - 25","Comilla Board - 22","Dhaka Board - 19","Rangpur Cadet","Holy Cross"]}
+];
+
+document.getElementById("totalChapters").innerText=chapters.length;
+
+const container=document.getElementById("container");
+
+chapters.forEach((ch,index)=>{
+let html=`
+<div class="chapter">
+<div class="chapter-header">
+<h3><i class="fas ${ch.icon}"></i> ${ch.title}</h3>
+<div class="progress-container">
+<div class="progress-bar">
+<div class="progress" id="progress${index}"></div>
+</div>
+<div class="progress-text" id="text${index}">0%</div>
+</div>
+</div>
+<hr>
+<div class="options">
+<div class="dropdown" onclick="toggle(${index})">
+<i class="fas fa-chevron-right" id="arrow${index}"></i>
+<i class="fas fa-pen"></i>
+সৃজনশীল প্রশ্ন উত্তর
+</div>
+<div class="sub-options" id="cq${index}">`;
+ch.boards.forEach(board=>{
+html+=`<label><input type="checkbox" onchange="update(${index})"> ${board}</label>`;
+});
+html+=`</div>
+<label><input type="checkbox" onchange="update(${index})"><i class="fas fa-lightbulb"></i>জ্ঞানমূলক</label>
+<label><input type="checkbox" onchange="update(${index})"><i class="fas fa-list-check"></i>বহুনির্বাচনী</label>
+</div>
+</div>
+`;
+container.innerHTML+=html;
+});
+
+function toggle(i){
+const box=document.getElementById("cq"+i);
+const arrow=document.getElementById("arrow"+i);
+if(box.style.display==="flex"){
+    box.style.display="none";
+    arrow.style.transform="rotate(0deg)";
+}else{
+    box.style.display="flex";
+    arrow.style.transform="rotate(90deg)";
+}
+}
+
+function update(i){
+const chapter=document.querySelectorAll(".chapter")[i];
+const cq=chapter.querySelectorAll(`#cq${i} input`);
+const others=chapter.querySelectorAll(".options > label input");
+let progress=0;
+let checked=0;
+cq.forEach(cb=>{if(cb.checked)checked++;});
+progress+=(checked*(60/cq.length));
+if(others[0].checked) progress+=20;
+if(others[1].checked) progress+=20;
+progress=Math.round(progress);
+document.getElementById("progress"+i).style.width=progress+"%";
+document.getElementById("text"+i).innerText=progress+"%";
+updateOverall();
+}
+
+function updateOverall(){
+let total=0;
+let completed=0;
+let ongoing=0;
+let remaining=0;
+for(let i=0;i<chapters.length;i++){
+let value=parseInt(document.getElementById("text"+i).innerText);
+total+=value;
+if(value===100) completed++;
+else if(value>0) ongoing++;
+else remaining++;
+}
+let average=Math.round(total/chapters.length);
+document.getElementById("mainBigProgress").style.width=average+"%";
+document.getElementById("mainPercent").innerText=average+"%";
+document.getElementById("dynamicMessage").innerText=`সিলেবাসের ${average}% সম্পন্ন হয়েছে।`;
+document.getElementById("completedCount").innerText=completed;
+document.getElementById("ongoingCount").innerText=ongoing;
+document.getElementById("remainingCount").innerText=remaining;
+}
+
+updateOverall();
+</script>
+
+</body>
+</html>

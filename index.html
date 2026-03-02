@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Header + Countdown Timer + Quote</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    margin:0;
+    padding:0;
+    background:#f6f8f7;
+}
+
+body.dark{
+    background:#121212;
+    color:#e0e0e0;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 24px;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,0.04);
+}
+
+body.dark header{
+    background:#1e1e1e;
+}
+
+.logo-area h1{
+    font-size:24px;
+    margin:0;
+}
+
+.logo-area span{
+    color:green;
+    font-style:italic;
+}
+
+.header-actions{
+    display:flex;
+    gap:15px;
+}
+
+.nav-link{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    background:#1877f2;
+    color:white;
+    padding:8px 16px;
+    border-radius:40px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.theme-toggle{
+    background:#f0f0f0;
+    border:none;
+    border-radius:40px;
+    padding:8px 16px;
+    cursor:pointer;
+}
+
+body.dark .theme-toggle{
+    background:#2d2d2d;
+    color:#fff;
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    padding:0 15px;
+}
+
+.today-date{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+/* ================= COUNTDOWN ================= */
+
+.countdown-card{
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    text-align:center;
+}
+
+body.dark .countdown-card{
+    background:#1e1e1e;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.countdown .box{
+    background:#f6f8f7;
+    padding:15px 20px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:22px;
+    min-width:80px;
+}
+
+body.dark .countdown .box{
+    background:#2a2a2a;
+}
+
+.countdown .box span{
+    display:block;
+    font-size:12px;
+    margin-top:5px;
+}
+
+/* ================= SUBJECT CARDS ================= */
+
+.card-section{
+    max-width:900px;
+    margin:40px auto;
+    padding:0 15px;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:25px;
+}
+
+.subject-card{
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    padding:40px 20px;
+    text-align:center;
+    cursor:pointer;
+}
+
+body.dark .subject-card{
+    background:#1e1e1e;
+}
+
+.subject-card i{
+    font-size:40px;
+    margin-bottom:15px;
+    color:#ef6c00;
+}
+
+.subject-card p{
+    margin:0;
+    font-weight:600;
+    font-size:16px;
+}
+
+/* ================= QUOTE SECTION ================= */
+.quote-section{
+    max-width:900px;
+    margin:50px auto;
+    padding:40px 30px;
+    text-align:center;
+    background: linear-gradient(135deg, #1877f2, #4dabf7);
+    color:#fff;
+    border-radius:25px;
+    font-size:22px;
+    font-weight:700;
+    box-shadow:0 8px 25px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+    line-height:1.5;
+    font-family: 'Poppins', sans-serif;
+}
+
+.quote-section::before,
+.quote-section::after{
+    content:'“';
+    font-size:80px;
+    font-weight:800;
+    position:absolute;
+    color:rgba(255,255,255,0.15);
+    font-family: 'Poppins', sans-serif;
+}
+
+.quote-section::before{
+    top:-20px;
+    left:20px;
+}
+
+.quote-section::after{
+    bottom:-20px;
+    right:20px;
+}
+
+body.dark .quote-section{
+    background: linear-gradient(135deg, #2a2a2a, #444);
+    color:#fff;
+}
+.card-section a {
+    text-decoration: none; /* আন্ডারলাইন বাদ দেবে */
+    color: inherit;        /* কার্ডের মূল কালার ধরে রাখবে */
+    display: block;        /* পুরো কার্ড ক্লিকযোগ্য হবে */
+}
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media(max-width:900px){
+    .card-section{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media(max-width:600px){
+    .card-section{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subject-card{
+        padding:25px;
+    }
+
+    .countdown .box{
+        font-size:18px;
+        min-width:65px;
+    }
+
+    .quote-section{
+        font-size:18px;
+        padding:20px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-area">
+        <h1>Your <span>Brand</span></h1>
+    </div>
+
+    <div class="header-actions">
+        <a href="#" class="nav-link">
+            <i class="fab fa-facebook-f"></i>
+            <span>Menu</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-sun" id="themeIcon"></i>
+            <span id="themeText">Light</span>
+        </button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="today-date" id="todayDate"></div>
+
+    <div class="countdown-card">
+        <h2>TIME REMAINING FOR SSC</h2>
+        <div class="countdown">
+            <div class="box" id="days">00<span>DAYS</span></div>
+            <div class="box" id="hours">00<span>HOURS</span></div>
+            <div class="box" id="minutes">00<span>MINUTES</span></div>
+            <div class="box" id="seconds">00<span>SECONDS</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- Subject Cards -->
+<div class="card-section">
+    <a href="physics.html">
+        <div class="subject-card"><i class="fas fa-atom"></i><p>Physics</p></div>
+    </a>
+    <a href="chemistry.html">
+        <div class="subject-card"><i class="fas fa-flask"></i><p>Chemistry</p></div>
+    </a>
+    <a href="math.html">
+        <div class="subject-card"><i class="fas fa-calculator"></i><p>General Math</p></div>
+    </a>
+    <a href="biology.html">
+        <div class="subject-card"><i class="fas fa-dna"></i><p>Biology</p></div>
+    </a>
+    <a href="hmath.html">
+        <div class="subject-card"><i class="fas fa-square-root-alt"></i><p>Higher Math</p></div>
+    </a>
+    <a href="english.html">
+        <div class="subject-card"><i class="fas fa-book"></i><p>English</p></div>
+    </a>
+</div>
+
+<!-- Quote Section -->
+<div class="quote-section">
+    <p>“Winners never quit, <br>Quitters never win”</p>
+</div>
+
+<script>
+const toggleBtn = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const themeText = document.getElementById('themeText');
+const body = document.body;
+
+toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    if(body.classList.contains('dark')){
+        themeIcon.className='fas fa-moon';
+        themeText.innerText='Dark';
+    }else{
+        themeIcon.className='fas fa-sun';
+        themeText.innerText='Light';
+    }
+});
+
+// ================= TODAY DATE =================
+const todayDate = document.getElementById('todayDate');
+const today = new Date();
+const options = {weekday:'long', year:'numeric', month:'long', day:'numeric'};
+todayDate.innerText = today.toLocaleDateString('bn-BD', options);
+
+// ================= COUNTDOWN TIMER =================
+const countdown = () => {
+    const targetDate = new Date('2026-04-21T10:00:00'); // Change your SSC date here
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if(diff <= 0){
+        document.getElementById('days').innerHTML = "00<span>DAYS</span>";
+        document.getElementById('hours').innerHTML = "00<span>HOURS</span>";
+        document.getElementById('minutes').innerHTML = "00<span>MINUTES</span>";
+        document.getElementById('seconds').innerHTML = "00<span>SECONDS</span>";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById('days').innerHTML = days.toString().padStart(2,'0') + "<span>DAYS</span>";
+    document.getElementById('hours').innerHTML = hours.toString().padStart(2,'0') + "<span>HOURS</span>";
+    document.getElementById('minutes').innerHTML = minutes.toString().padStart(2,'0') + "<span>MINUTES</span>";
+    document.getElementById('seconds').innerHTML = seconds.toString().padStart(2,'0') + "<span>SECONDS</span>";
+};
+
+setInterval(countdown, 1000);
+countdown();
+</script>
+
+</body>
+</html>
